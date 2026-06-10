@@ -2,13 +2,12 @@ services:
   - type: web
     name: ai-support-chatbot
     env: python
+    pythonVersion: "3.12.0"
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn backend.app:app
+    startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT
     envVars:
       - key: MONGODB_URI
         sync: false
-      - key: PORT
-        value: 5000
       - key: FLASK_ENV
         value: production
       - key: SECRET_KEY
