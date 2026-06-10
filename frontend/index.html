@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered customer support assistant for tracking orders, filing complaints, FAQ queries, and human escalation.">
+    <title>AI Customer Support Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Onboarding / User Registration Overlay -->
+    <div id="onboardingModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Welcome to Support</h2>
+                <p>Please enter your details to start chatting with our assistant.</p>
+            </div>
+            <form id="onboardingForm" class="modal-form">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="e.g. John Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="e.g. john@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="e.g. +1 555-0199" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label for="regLocation">Location</label>
+                    <input type="text" id="regLocation" placeholder="e.g. New York, USA" required>
+                </div>
+                <div id="onboardingError" class="error-message hidden"></div>
+                <button type="submit" class="btn btn-primary">Start Chat Session</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Portal Layout -->
+    <div class="app-container">
+        <!-- Sidebar: User Info & Quick FAQs -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <span class="logo-icon">💬</span>
+                    <span class="logo-text">Support Hub</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- User Profile Summary (Populated via JS) -->
+                <div class="profile-card">
+                    <h3>Active Session</h3>
+                    <div class="profile-details">
+                        <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+                        <p><strong>Location:</strong> <span id="profileLocation">Loading...</span></p>
+                    </div>
+                    <button id="btnResetSession" class="btn btn-secondary btn-sm">End Session</button>
+                </div>
+
+                <!-- Quick Action FAQ Buttons -->
+                <div class="quick-faqs">
+                    <h3>Quick Shortcuts</h3>
+                    <p class="section-description">Click a query shortcut below to send it instantly to the chatbot:</p>
+                    <div class="shortcut-list">
+                        <button class="btn btn-shortcut" data-message="Track my order">📦 Track Order</button>
+                        <button class="btn btn-shortcut" data-message="What is your return policy?">🔄 Return Policy</button>
+                        <button class="btn btn-shortcut" data-message="Is my payment secure?">🔒 Payment Security</button>
+                        <button class="btn btn-shortcut" data-message="What are your support hours?">🕒 Support Hours</button>
+                        <button class="btn btn-shortcut" data-message="I want to file a complaint">⚠️ File Complaint</button>
+                        <button class="btn btn-shortcut" data-message="Connect me to a human agent">👤 Talk to Agent</button>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <p>Status: <span class="badge-online">Connected</span></p>
+            </div>
+        </aside>
+
+        <!-- Chat Console Panel -->
+        <main class="chat-console">
+            <!-- Chat Console Header -->
+            <header class="chat-header">
+                <div class="header-avatar">AI</div>
+                <div class="header-info">
+                    <h1>Support Assistant</h1>
+                    <p class="status-indicator"><span class="pulse-dot"></span> Online (Stateful NLP)</p>
+                </div>
+            </header>
+
+            <!-- Chat Message Box -->
+            <section id="chatBox" class="chat-box" aria-label="Conversation log">
+                <!-- Messages will be injected dynamically -->
+            </section>
+
+            <!-- Typing Indicator (Separated container so it stays at bottom) -->
+            <div id="typingIndicator" class="typing-indicator hidden">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span>Assistant is typing...</span>
+            </div>
+
+            <!-- Input Console Form -->
+            <form id="chatForm" class="chat-input-container">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your message here..." 
+                    autocomplete="off" 
+                    aria-label="Type your message"
+                    required
+                >
+                <button type="submit" id="btnSend" class="btn-send" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M2,21L23,12L2,3V10L17,12L2,14V21Z" />
+                    </svg>
+                </button>
+            </form>
+        </main>
+    </div>
+
+    <!-- Frontend logic script -->
+    <script src="script.js"></script>
+</body>
+</html>
